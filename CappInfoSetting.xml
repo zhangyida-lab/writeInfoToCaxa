@@ -1,0 +1,39 @@
+﻿<SplitFile Vesion="1">
+  <!-- 规程名称 -->
+  <ReguName name="装配工艺规程QZ2">
+    <!--  Type拆分类型：0表示按模板拆分，1表示按卡片类型拆分 -->
+    <!--   当Type等于0时，Template表示按模板拆分所用到的模板名Method无效，当Type等于1时Template无效，Method表示拆分卡片类型，1表示工序卡，2表示检验卡，3表示刀具清单 -->
+    <SplitType Type="0" Template="(装配)控制计划" Method="">
+      <!--  WPNum是指定为工序号的列 -->
+      <WPNum ColumnName="工序号"/>
+      <SplitFileName>
+        <!-- 如果COLUMNLIST内容为空默认按卡片名称命名 -->
+        <COLUMNLIST>
+          <!-- ColumnName表示命名时指定的命名单元格的名称，被拆分卡片表头列。如果Type为1表示如果找不到对应单元格就用ColumnName代替，Type为0表示如果找不到就跳过 -->
+          <COLUMN ColumnName="产品型号" Type="0"/>
+          <COLUMN ColumnName="工序号" Type="1"/>
+        </COLUMNLIST>
+        <!-- 分隔符 -->
+        <SPESIGN>
+          <SIGN ColumnSign="-"/>
+        </SPESIGN>
+      </SplitFileName>
+    </SplitType>
+    <SplitType Type="1" Template="达诚工序卡" Method="1">
+      <!--  WPNum是指定为工序号的列 -->
+      <WPNum ColumnName="工序号"/>
+      <SplitFileName>
+        <!-- 如果COLUMNLIST内容为空默认按卡片名称命名 -->
+        <COLUMNLIST>
+          <!-- ColumnName表示命名时指定的命名单元格的名称，被拆分卡片表头列。如果Type为1表示如果找不到对应单元格就用ColumnName代替，Type为0表示如果找不到就跳过 -->
+          <COLUMN ColumnName="工序名称" Type="0"/>
+          <COLUMN ColumnName="工序号" Type="1"/>
+        </COLUMNLIST>
+        <!-- 分隔符 -->
+        <SPESIGN>
+          <SIGN ColumnSign="-"/>
+        </SPESIGN>
+      </SplitFileName>
+    </SplitType>
+  </ReguName>
+</SplitFile>
